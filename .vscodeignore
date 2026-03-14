@@ -1,0 +1,17 @@
+.vscode/**
+.vscode-test/**
+.sisyphus/**
+.memory/**
+src/**
+.gitignore
+.yarnrc
+vsc-extension-quickstart.md
+docs/**
+esbuild.js
+out/test/**
+**/tsconfig.json
+**/eslint.config.mjs
+**/*.map
+**/*.ts
+**/.vscode-test.*
+**/node_modules/**

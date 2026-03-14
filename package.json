@@ -1,0 +1,100 @@
+{
+  "name": "tabric",
+  "displayName": "tabric",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tabric.initMemory",
+        "title": "Tabric: Initialize Memory"
+      },
+      {
+        "command": "tabric.updateMemory",
+        "title": "Tabric: Update Memory"
+      },
+      {
+        "command": "tabric.useLocalProvider",
+        "title": "Tabric: Use Local Provider"
+      },
+      {
+        "command": "tabric.useCloudProvider",
+        "title": "Tabric: Use Cloud Provider"
+      },
+      {
+        "command": "tabric.showDebugInfo",
+        "title": "Tabric: Show Debug Info"
+      }
+    ],
+    "configuration": {
+      "title": "tabric",
+      "properties": {
+        "tabric.providerMode": {
+          "type": "string",
+          "enum": [
+            "local",
+            "cloud",
+            "hybrid"
+          ],
+          "default": "local",
+          "description": "Controls whether tabric uses the local provider, the cloud provider, or a minimal hybrid fallback mode."
+        },
+        "tabric.localEndpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "HTTP endpoint for the local Ollama-compatible provider."
+        },
+        "tabric.cloudEndpoint": {
+          "type": "string",
+          "default": "https://api.example.com/v1",
+          "description": "HTTP endpoint for the OpenAI-compatible cloud provider."
+        },
+        "tabric.localModel": {
+          "type": "string",
+          "default": "qwen2.5-coder:7b",
+          "description": "Default local model identifier for tabric."
+        },
+        "tabric.cloudModel": {
+          "type": "string",
+          "default": "code-model",
+          "description": "Default cloud model identifier for tabric."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "node esbuild.js --watch",
+    "build": "node esbuild.js",
+    "package": "node esbuild.js --production",
+    "package:vsix": "npx @vscode/vsce package",
+    "lint": "eslint src",
+    "test": "npm run compile && mocha \"out/test/unit/**/*.test.js\"",
+    "pretest:integration": "npm run check-types && npm run compile && npm run lint",
+    "test:integration": "vscode-test",
+    "check-types": "tsc -p . --noEmit"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.108.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.25.2",
+    "mocha": "^11.7.2"
+  }
+}
